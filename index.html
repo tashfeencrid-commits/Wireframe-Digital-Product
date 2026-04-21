@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Embodied Energy as a Living System - Digital Product Architect Submission</title>
+<meta name="description" content="Multi-modal concept sketch for Dr J Shamel Limited. Submission by Siddiq." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:        #0B1426;      /* deep navy, primary ink */
+    --ink-2:      #141E35;      /* raised navy */
+    --ink-3:      #1E2A42;      /* card navy */
+    --line:       #2A3752;      /* hairline */
+    --cream:      #F5EFE6;      /* page cream for contrast blocks */
+    --cream-2:    #E8DFD0;
+    --paper:      #FAF6EE;
+    --crimson:    #A8302D;      /* primary accent */
+    --crimson-2:  #C94A46;
+    --gold:       #C9A465;      /* secondary accent */
+    --gold-2:     #D9B77A;
+    --green:      #5C8A5F;
+    --amber:      #C89B4E;
+    --red:        #B5463E;
+    --muted:      #8A95A8;
+    --muted-2:    #B8C0D0;
+    --text:       #E8E4DB;      /* body text on navy */
+    --text-dim:   #A8B0C2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--text);
+    line-height: 1.65;
+    font-weight: 400;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay for editorial texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Typography */
+  .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: #F5EFE6;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* Container */
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .wrap-narrow {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ========================================
+     NAV
+     ======================================== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(11, 20, 38, 0.82);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .brand .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--crimson);
+    border-radius: 50%;
+    margin: 0 10px 3px;
+    vertical-align: middle;
+  }
+  .navlinks {
+    display: flex;
+    gap: 32px;
+    font-size: 0.82rem;
+  }
+  .navlinks a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .navlinks a:hover { color: var(--cream); }
+
+  /* ========================================
+     HERO
+     ======================================== */
+  .hero {
+    padding: 120px 0 100px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .wrap { position: relative; }
+
+  .hero .meta-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    max-width: 14ch;
+    margin-bottom: 44px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero .lede {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 60ch;
+    color: var(--text);
+  }
+  .hero .lede strong {
+    font-weight: 500;
+    color: var(--cream);
+    background: linear-gradient(transparent 60%, rgba(201, 164, 101, 0.25) 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    right: -80px;
+    top: 20%;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ========================================
+     SECTION GENERIC
+     ======================================== */
+  section {
+    padding: 100px 0;
+    position: relative;
+  }
+  section + section { border-top: 1px solid var(--line); }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .section-head { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    padding-top: 12px;
+    border-top: 1px solid var(--gold);
+    max-width: 140px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    line-height: 1.1;
+    max-width: 24ch;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ========================================
+     THESIS PARAGRAPHS
+     ======================================== */
+  .prose { font-size: 1.05rem; max-width: 70ch; color: var(--text); }
+  .prose p + p { margin-top: 1.1em; }
+  .prose strong { color: var(--cream); font-weight: 500; }
+  .prose em { color: var(--gold); font-style: italic; }
+
+  /* Pull quote */
+  .pullquote {
+    margin: 60px auto;
+    max-width: 60ch;
+    padding: 40px 48px;
+    border-left: 2px solid var(--crimson);
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    font-style: italic;
+  }
+  .pullquote::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  /* ========================================
+     DIAGRAMS
+     ======================================== */
+  .diagram-wrap {
+    background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 48px 32px;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+  .diagram-wrap svg { width: 100%; height: auto; display: block; }
+
+  .diagram-caption {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-style: italic;
+    text-align: center;
+    max-width: 60ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ========================================
+     THREE TIERS GRID
+     ======================================== */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  @media (max-width: 900px) {
+    .tiers-grid { grid-template-columns: 1fr; }
+  }
+  .tier-card {
+    padding: 32px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+  .tier-card .tnum {
+    font-family: 'Fraunces', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--crimson);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .tier-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .tier-card .tlabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .tier-card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+
+  /* ========================================
+     WIREFRAMES
+     ======================================== */
+  .wireframe {
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .wireframe { grid-template-columns: 1fr; gap: 20px; }
+  }
+  .wireframe-caption h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .wireframe-caption .wf-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .wireframe-caption p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .wireframe-caption ul {
+    margin-top: 14px;
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+  .wireframe-caption ul li {
+    padding: 6px 0;
+    color: var(--text-dim);
+    border-top: 1px solid var(--line);
+  }
+  .wireframe-caption ul li::before {
+    content: "→";
+    color: var(--gold);
+    margin-right: 10px;
+  }
+  .wireframe-frame {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 0;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35), 0 6px 12px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  .wireframe-frame svg { display: block; width: 100%; height: auto; }
+
+  /* ========================================
+     AI WORKFLOW TABLE
+     ======================================== */
+  .ai-table {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (max-width: 780px) {
+    .ai-table { grid-template-columns: 1fr; }
+  }
+  .ai-col {
+    background: var(--ink-2);
+    padding: 28px;
+  }
+  .ai-col h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .ai-col .ai-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .ai-col.automated .ai-tag { color: var(--gold); }
+  .ai-col.personalised .ai-tag { color: var(--crimson-2); }
+  .ai-col.human .ai-tag { color: #7BA67E; }
+  .ai-col ul {
+    list-style: none;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  .ai-col li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .ai-col li:first-child { border-top: none; }
+  .ai-col li strong { color: var(--cream); font-weight: 500; }
+
+  /* ========================================
+     CO-PILOT SECTION (POV)
+     ======================================== */
+  .pov-hero {
+    background: linear-gradient(180deg, #0A1020 0%, #0E1830 100%);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 780px) {
+    .pov-hero { padding: 36px 28px; }
+  }
+  .pov-hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+  }
+  .pov-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .pov-hero h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .pov-hero h3 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .pov-hero p.lede {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    max-width: 60ch;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .brief-mock {
+    margin-top: 40px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 36px;
+    font-family: 'Fraunces', serif;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    max-width: 640px;
+  }
+  .brief-mock .mock-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #D4C8B0;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .brief-mock h6 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .brief-mock .brief-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: #8A7C5F;
+    text-transform: uppercase;
+  }
+  .brief-mock .bl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  .brief-mock p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #3A3830;
+  }
+  .brief-mock p.signal { font-weight: 500; color: var(--ink); }
+  .brief-mock .rag-line {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+  }
+  .brief-mock .rag-line span {
+    padding: 2px 10px;
+    border-radius: 3px;
+    color: white;
+    font-weight: 500;
+  }
+  .rag-r { background: var(--red); }
+  .rag-a { background: var(--amber); }
+  .rag-g { background: var(--green); }
+
+  /* ========================================
+     COMPACT JOURNEY (4-step strip)
+     ======================================== */
+  .cjourney {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .cjourney { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .cjourney { grid-template-columns: 1fr; }
+  }
+  .cj-step {
+    background: var(--ink-2);
+    padding: 26px 24px;
+    position: relative;
+  }
+  .cj-step .cj-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .cj-step .cj-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson-2);
+    margin-bottom: 10px;
+  }
+  .cj-step h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .cj-step p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .cj-intro {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin-top: 28px;
+    max-width: 60ch;
+  }
+
+  /* ========================================
+     SUMMARY BLOCK
+     ======================================== */
+  .summary {
+    background: var(--paper);
+    color: var(--ink);
+    margin-top: 40px;
+    padding: 56px;
+    border-radius: 8px;
+  }
+  @media (max-width: 780px) {
+    .summary { padding: 36px 28px; }
+  }
+  .summary h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .summary .sum-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 28px;
+  }
+  .summary .sum-body {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #2A2A2A;
+    font-weight: 400;
+  }
+  .summary .sum-body p + p { margin-top: 1em; }
+  .summary .sum-body strong { font-weight: 600; color: var(--ink); }
+
+  /* ========================================
+     TRANSPARENCY + FOOTER
+     ======================================== */
+  .transparency {
+    background: var(--ink-2);
+    border-left: 2px solid var(--gold);
+    padding: 28px 32px;
+    margin-top: 48px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    max-width: 70ch;
+  }
+  .transparency strong { color: var(--cream); display: block; margin-bottom: 8px; font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 500; }
+
+  footer {
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+    text-align: center;
+  }
+  footer .sig {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  footer .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ========================================
+     LITTLE TOUCHES
+     ======================================== */
+  .rule {
+    display: block;
+    height: 1px;
+    width: 60px;
+    background: var(--gold);
+    margin: 0 0 24px;
+  }
+  .center-rule { margin-left: auto; margin-right: auto; }
+
+  /* Fade-in on load */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1, .hero .lede, .hero .meta-row {
+    animation: fadeUp 0.9s ease-out both;
+  }
+  .hero .meta-row { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero .lede { animation-delay: 0.35s; }
+
+  /* Responsive tweaks */
+  @media (max-width: 640px) {
+    section { padding: 70px 0; }
+    .hero { padding: 80px 0 70px; }
+    .pullquote { padding: 24px; font-size: 1.2rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Siddiq<span class="dot"></span><span style="color:var(--gold); font-style:italic">DP/AI Lead Submission</span></a>
+    <div class="navlinks">
+      <a href="#thesis">Thesis</a>
+      <a href="#system">System</a>
+      <a href="#screens">Screens</a>
+      <a href="#ai">AI</a>
+      <a href="#copilot">Co-Pilot</a>
+      <a href="#summary">Summary</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="meta-row">
+      <div><span class="mono">For</span><div style="color:var(--cream); margin-top:4px; font-family: 'Fraunces', serif;">Dr J Shamel Limited</div></div>
+      <div><span class="mono">Pillar</span><div style="color:var(--cream); margin-top:4px; font-family: 'Fraunces', serif;">Embodied Energy · Health Domain</div></div>
+      <div><span class="mono">From</span><div style="color:var(--cream); margin-top:4px; font-family: 'Fraunces', serif;">Siddiq · Digital Product Architect</div></div>
+      <div><span class="mono">Date</span><div style="color:var(--cream); margin-top:4px; font-family: 'Fraunces', serif;">April 2026</div></div>
+    </div>
+
+    <h1>The three tiers are not three products.<br/>They are <em>one closed loop.</em></h1>
+
+    <p class="lede">The <strong>Diagnostic</strong> is the question. The <strong>Dashboard</strong> is the practice. The <strong>Foundations</strong> are the why. R/A/G is the signal that carries a client's state across all three - and back to Jed before every session. AI's job is to keep that loop alive between conversations, so intimacy compounds instead of decays.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 1: THESIS ============ -->
+<section id="thesis">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">01 / Thesis</div>
+      <h2>Embodied Energy already has a <em>spine</em>. The product is about exposing it.</h2>
+    </div>
+
+    <div class="prose">
+      <p>Reading the three tiers side by side, a pattern surfaces. <strong>R/A/G</strong> is not a UI convention - it is a shared scoring system that already runs through the Diagnostic (one rating per statement), the Weekly Tracker (AM state, PM state, regulated-in-key-moments), and the Dashboard (metric attainment rolled up per foundation). The same twelve foundations map cleanly from essay → self-statement → tracked metric.</p>
+      <p>What is missing is not more content. What is missing is the <em>connective tissue</em>. The Diagnostic does not pre-configure the Dashboard. The Dashboard does not surface relevant Foundation principles when a metric goes red. The Weekly Review does not feed Jed's session prep. A client's drift over twelve weeks does not trigger anything.</p>
+      <p>This submission designs those seams. It reframes three artifacts as one living system with a single scoring language, three time-scales, two surfaces (client and coach), and an AI layer that handles synthesis - not coaching.</p>
+    </div>
+
+    <div class="pullquote">
+      Productise the loop, not the artifact. The dashboard without the diagnostic is a spreadsheet. The diagnostic without the dashboard is a PDF. The foundation without both is a book no one finishes.
+    </div>
+
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tnum">1</div>
+        <div class="tlabel">Snapshot · Tier 2</div>
+        <h4>Diagnostic</h4>
+        <p>The moment of recognition. Twelve R/A/G statements across four foundations. Answers a question the client didn't know they were asking: <em>where am I, right now?</em> Output is a state, not a score.</p>
+      </div>
+      <div class="tier-card">
+        <div class="tnum">2</div>
+        <div class="tlabel">Pulse · Tier 3</div>
+        <h4>Dashboard</h4>
+        <p>The weekly working surface. Twelve tracked metrics, six tactical protocols, one fifteen-minute review. Translates insight into compounding action. Answers: <em>am I voting for the leader I am becoming?</em></p>
+      </div>
+      <div class="tier-card">
+        <div class="tnum">3</div>
+        <div class="tlabel">Context · Tier 1</div>
+        <h4>Foundations</h4>
+        <p>The why behind the how. Four essays, twenty-six principles, twelve reflection questions. Referenced, not read cover-to-cover. Answers: <em>why does this practice actually matter?</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: SYSTEM ARCHITECTURE ============ -->
+<section id="system">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">02 / Architecture</div>
+      <h2>One system. Two surfaces. <em>R/A/G as the signal.</em></h2>
+    </div>
+
+    <div class="prose">
+      <p>The architecture below shows how the three tiers connect into a single closed loop - and how that loop produces a coach-side output: <strong>Jed's Pre-Session Brief</strong>. Every client action generates signal. AI synthesises. Jed decides. The client practices. The loop compounds.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System architecture diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#C9A465"/>
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#C94A46"/>
+          </marker>
+          <linearGradient id="loopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#A8302D"/>
+            <stop offset="50%" stop-color="#C9A465"/>
+            <stop offset="100%" stop-color="#A8302D"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Surface labels -->
+        <text x="50" y="50" font-family="JetBrains Mono, monospace" font-size="11" fill="#C9A465" letter-spacing="2" font-weight="500">CLIENT SURFACE</text>
+        <line x1="50" y1="60" x2="800" y2="60" stroke="#2A3752" stroke-width="1"/>
+
+        <text x="50" y="420" font-family="JetBrains Mono, monospace" font-size="11" fill="#C94A46" letter-spacing="2" font-weight="500">COACH SURFACE</text>
+        <line x1="50" y1="430" x2="800" y2="430" stroke="#2A3752" stroke-width="1"/>
+
+        <!-- Client tier: Diagnostic -->
+        <g>
+          <rect x="70" y="100" width="220" height="130" rx="8" fill="#141E35" stroke="#2A3752" stroke-width="1"/>
+          <text x="90" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">TIER 2 · SNAPSHOT</text>
+          <text x="90" y="160" font-family="Fraunces, serif" font-size="22" fill="#F5EFE6" font-weight="500">Diagnostic</text>
+          <text x="90" y="185" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">12 R/A/G statements</text>
+          <text x="90" y="203" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">4 foundations</text>
+          <text x="90" y="221" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Taken at onboarding &amp; intervals</text>
+        </g>
+
+        <!-- Client tier: Dashboard -->
+        <g>
+          <rect x="420" y="100" width="220" height="130" rx="8" fill="#141E35" stroke="#2A3752" stroke-width="1"/>
+          <text x="440" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">TIER 3 · PULSE</text>
+          <text x="440" y="160" font-family="Fraunces, serif" font-size="22" fill="#F5EFE6" font-weight="500">Dashboard</text>
+          <text x="440" y="185" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">12 weekly metrics</text>
+          <text x="440" y="203" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">6 tactical protocols</text>
+          <text x="440" y="221" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Weekly review, 15 min</text>
+        </g>
+
+        <!-- Client tier: Foundations -->
+        <g>
+          <rect x="770" y="100" width="220" height="130" rx="8" fill="#141E35" stroke="#2A3752" stroke-width="1"/>
+          <text x="790" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">TIER 1 · CONTEXT</text>
+          <text x="790" y="160" font-family="Fraunces, serif" font-size="22" fill="#F5EFE6" font-weight="500">Foundations</text>
+          <text x="790" y="185" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">4 foundational essays</text>
+          <text x="790" y="203" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">26 principles · Jed&#39;s voice</text>
+          <text x="790" y="221" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Surfaced on demand</text>
+        </g>
+
+        <!-- AI synthesis layer -->
+        <g>
+          <rect x="300" y="290" width="480" height="90" rx="8" fill="#1E2A42" stroke="#C9A465" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="540" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="2">AI SYNTHESIS LAYER</text>
+          <text x="540" y="343" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#F5EFE6" font-style="italic">Embeddings · Pattern detection · Jed&#39;s voice tuning</text>
+          <text x="540" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Personalises client surface · Synthesises for coach surface</text>
+        </g>
+
+        <!-- Coach surface: Pre-Session Brief -->
+        <g>
+          <rect x="245" y="470" width="340" height="130" rx="8" fill="#1E2A42" stroke="#C94A46" stroke-width="1.5"/>
+          <text x="270" y="500" font-family="JetBrains Mono, monospace" font-size="10" fill="#C94A46" letter-spacing="1.5">COACH-SIDE CO-PILOT</text>
+          <text x="270" y="528" font-family="Fraunces, serif" font-size="22" fill="#F5EFE6" font-weight="500">Pre-Session Brief</text>
+          <text x="270" y="552" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Auto-generated before each session</text>
+          <text x="270" y="570" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">R/A/G drift · protocol adherence</text>
+          <text x="270" y="588" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">Reflection themes · suggested entry</text>
+        </g>
+
+        <!-- Jed session -->
+        <g>
+          <rect x="680" y="470" width="310" height="130" rx="8" fill="#141E35" stroke="#2A3752" stroke-width="1"/>
+          <text x="705" y="500" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">THE SESSION</text>
+          <text x="705" y="528" font-family="Fraunces, serif" font-size="22" fill="#F5EFE6" font-weight="500">Jed &amp; Client</text>
+          <text x="705" y="552" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">High-touch · human · irreducible</text>
+          <text x="705" y="570" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2">AI does not sit in the room.</text>
+          <text x="705" y="588" font-family="Inter, sans-serif" font-size="12" fill="#A8B0C2" font-style="italic">Judgement stays with Jed.</text>
+        </g>
+
+        <!-- Connections: Diagnostic → AI -->
+        <path d="M 180 230 Q 180 260 340 290" fill="none" stroke="#C9A465" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="165" y="272" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1">SEEDS</text>
+
+        <!-- Connections: Dashboard → AI -->
+        <path d="M 530 230 L 530 290" fill="none" stroke="#C9A465" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="540" y="265" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1">PULSES</text>
+
+        <!-- Connections: AI → Foundations (surface) -->
+        <path d="M 740 335 Q 800 300 880 230" fill="none" stroke="#C9A465" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="790" y="285" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1">SURFACES</text>
+
+        <!-- Connections: AI → Dashboard (personalises) -->
+        <path d="M 430 290 Q 420 260 540 230" fill="none" stroke="#C9A465" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+        <!-- Connections: AI → Pre-Session Brief -->
+        <path d="M 420 380 L 390 470" fill="none" stroke="#C94A46" stroke-width="1.5" marker-end="url(#arrRed)"/>
+        <text x="330" y="425" font-family="JetBrains Mono, monospace" font-size="9" fill="#C94A46" letter-spacing="1">SYNTHESISES</text>
+
+        <!-- Connections: Brief → Session -->
+        <path d="M 590 535 L 680 535" fill="none" stroke="#C94A46" stroke-width="1.5" marker-end="url(#arrRed)"/>
+        <text x="605" y="525" font-family="JetBrains Mono, monospace" font-size="9" fill="#C94A46" letter-spacing="1">PRIMES</text>
+
+        <!-- Session → Diagnostic (next cycle) -->
+        <path d="M 835 600 Q 1050 600 1050 170 Q 1050 80 200 90" fill="none" stroke="url(#loopGrad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="1010" y="395" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1" transform="rotate(90 1010 395)">LOOP · NEXT CYCLE</text>
+
+        <!-- R/A/G legend bottom -->
+        <g transform="translate(820, 40)">
+          <text font-family="JetBrains Mono, monospace" font-size="9" fill="#8A95A8" letter-spacing="1.5">R/A/G THE COMMON LANGUAGE</text>
+          <rect x="0" y="10" width="20" height="10" fill="#B5463E" rx="2"/>
+          <rect x="25" y="10" width="20" height="10" fill="#C89B4E" rx="2"/>
+          <rect x="50" y="10" width="20" height="10" fill="#5C8A5F" rx="2"/>
+        </g>
+      </svg>
+    </div>
+    <p class="diagram-caption">The client produces three kinds of signal - Diagnostic <em>seeds</em>, Dashboard <em>pulses</em>, and Foundation <em>views</em>. AI synthesises them into two outputs: a personalised client experience, and Jed's Pre-Session Brief. Judgement never leaves the coach.</p>
+
+    <!-- Compact Journey: 4-step strip -->
+    <div style="margin-top: 72px;">
+      <div class="section-head">
+        <div class="section-num">02.1 / Journey</div>
+        <h2>From first touch to <em>sustained engagement.</em></h2>
+      </div>
+      <p class="cj-intro">Four moments that carry the client through the loop.</p>
+      <div class="cjourney">
+        <div class="cj-step">
+          <div class="cj-num">01</div>
+          <div class="cj-label">Onboarding</div>
+          <h5>The Diagnostic creates a portrait.</h5>
+          <p>Dashboard auto-configures from reds and ambers. Greens go on the Protect List. The client sees their own state, not a score.</p>
+        </div>
+        <div class="cj-step">
+          <div class="cj-num">02</div>
+          <div class="cj-label">Early Practice</div>
+          <h5>Dashboard becomes the daily return.</h5>
+          <p>When a metric stays red, the relevant Foundation surfaces in Jed's voice. A short audio capsule, not a notification.</p>
+        </div>
+        <div class="cj-step">
+          <div class="cj-num">03</div>
+          <div class="cj-label">Before Each Session</div>
+          <h5>Jed receives a Pre-Session Brief.</h5>
+          <p>Auto-generated from R/A/G drift, protocol adherence and Weekly Review themes. Three minutes to read. He stays the coach.</p>
+        </div>
+        <div class="cj-step">
+          <div class="cj-num">04</div>
+          <div class="cj-label">Sustained</div>
+          <h5>Re-pulses close the loop.</h5>
+          <p>Drift becomes visible as movement, not numbers. The client holds a compounded portrait of their own state over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: SCREENS ============ -->
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">03 / Screens</div>
+      <h2>Three wireframes. One <em>language.</em></h2>
+    </div>
+    <div class="prose">
+      <p>These are concept-level wireframes, not final UI. The intent is to show how the three tiers share a visual language - serif display type, R/A/G as a colour grammar, cream surface on a quiet ground - and how that language changes its expression at each time-scale.</p>
+    </div>
+
+    <!-- WIREFRAME 1: Diagnostic -->
+    <div class="wireframe">
+      <div class="wireframe-caption">
+        <div class="wf-tag">Screen 01 · Diagnostic</div>
+        <h4>One statement at a time.</h4>
+        <p>Not a form. Not a quiz. A sequence of quiet claims the client either recognises or doesn't. R/A/G shown as what it is - a traffic signal, not a grade.</p>
+        <ul>
+          <li>One statement per view</li>
+          <li>"Why this matters" revealed post-response</li>
+          <li>No progress bar; only a count (01/12)</li>
+          <li>No back button; recognition is now</li>
+        </ul>
+      </div>
+      <div class="wireframe-frame">
+        <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="540" fill="#FAF6EE"/>
+          <!-- top bar -->
+          <text x="60" y="60" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8302D" letter-spacing="1.8">EMBODIED ENERGY · THE LONGEVITY OPERATING SYSTEM</text>
+          <text x="840" y="60" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">01 / 12</text>
+          <line x1="60" y1="75" x2="840" y2="75" stroke="#D4C8B0" stroke-width="0.5"/>
+
+          <!-- ornamental quote mark -->
+          <text x="60" y="155" font-family="Fraunces, serif" font-size="70" fill="#C9A465" opacity="0.5">"</text>
+
+          <!-- statement -->
+          <text x="110" y="175" font-family="Fraunces, serif" font-size="34" fill="#0B1426" font-weight="400">I protect seven or more hours</text>
+          <text x="110" y="215" font-family="Fraunces, serif" font-size="34" fill="#0B1426" font-weight="400">of sleep as a non-negotiable</text>
+          <text x="110" y="255" font-family="Fraunces, serif" font-size="34" fill="#0B1426" font-weight="400">leadership asset.</text>
+
+          <!-- why it matters -->
+          <text x="110" y="310" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">WHY THIS MATTERS</text>
+          <text x="110" y="334" font-family="Fraunces, serif" font-size="15" fill="#3A3830" font-style="italic">Sleep is the single biggest lever on judgement, mood, and</text>
+          <text x="110" y="354" font-family="Fraunces, serif" font-size="15" fill="#3A3830" font-style="italic">hormonal balance; protect it first.</text>
+
+          <!-- RAG selector -->
+          <text x="60" y="420" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">SELF-ASSESS</text>
+
+          <g>
+            <rect x="60" y="440" width="230" height="64" rx="3" fill="#FFFFFF" stroke="#B5463E" stroke-width="1"/>
+            <circle cx="85" cy="472" r="10" fill="#B5463E"/>
+            <text x="85" y="476" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#FFFFFF" font-weight="600">R</text>
+            <text x="110" y="465" font-family="Fraunces, serif" font-size="14" fill="#0B1426" font-weight="500">Not currently true</text>
+            <text x="110" y="486" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Honest - start here</text>
+          </g>
+
+          <g>
+            <rect x="310" y="440" width="230" height="64" rx="3" fill="#FFFFFF" stroke="#C89B4E" stroke-width="1"/>
+            <circle cx="335" cy="472" r="10" fill="#C89B4E"/>
+            <text x="335" y="476" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#FFFFFF" font-weight="600">A</text>
+            <text x="360" y="465" font-family="Fraunces, serif" font-size="14" fill="#0B1426" font-weight="500">Sometimes, inconsistent</text>
+            <text x="360" y="486" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Close to the tipping point</text>
+          </g>
+
+          <g>
+            <rect x="560" y="440" width="230" height="64" rx="3" fill="#FFFFFF" stroke="#5C8A5F" stroke-width="1"/>
+            <circle cx="585" cy="472" r="10" fill="#5C8A5F"/>
+            <text x="585" y="476" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#FFFFFF" font-weight="600">G</text>
+            <text x="610" y="465" font-family="Fraunces, serif" font-size="14" fill="#0B1426" font-weight="500">Reliably true</text>
+            <text x="610" y="486" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Protect this fiercely</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- WIREFRAME 2: Dashboard -->
+    <div class="wireframe">
+      <div class="wireframe-caption">
+        <div class="wf-tag">Screen 02 · Dashboard</div>
+        <h4>The weekly return.</h4>
+        <p>A single surface the client comes back to between sessions. Twelve metrics as R/A/G tiles, not a spreadsheet. Protect List lives in parallel to the focus metrics - greens earn their own visibility.</p>
+        <ul>
+          <li>Two columns: Focus &amp; Protect</li>
+          <li>Weekly review collapses into one prompt</li>
+          <li>Red metric → Foundation link inline</li>
+          <li>Daily check-in under 90 seconds</li>
+        </ul>
+      </div>
+      <div class="wireframe-frame">
+        <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="540" fill="#FAF6EE"/>
+          <!-- top bar -->
+          <text x="60" y="50" font-family="Fraunces, serif" font-size="22" fill="#0B1426" font-weight="500">Embodied Energy</text>
+          <text x="60" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8302D" letter-spacing="1.5">WEEK 6 · MONDAY MORNING</text>
+          <line x1="60" y1="88" x2="840" y2="88" stroke="#D4C8B0" stroke-width="0.5"/>
+
+          <!-- FOCUS column label -->
+          <text x="60" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">THIS WEEK&#39;S FOCUS · FROM YOUR REDS</text>
+
+          <!-- Focus metric 1 -->
+          <g>
+            <rect x="60" y="130" width="370" height="76" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="60" y="130" width="5" height="76" fill="#B5463E"/>
+            <text x="80" y="155" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Sleep · Avg hrs / night</text>
+            <text x="80" y="173" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Target 7.5 · Actual 6.2 · 7 days red</text>
+            <text x="80" y="195" font-family="Fraunces, serif" font-size="11" fill="#A8302D" font-style="italic">↗ Read: Sleep is the first freedom (2 min)</text>
+            <text x="410" y="170" text-anchor="end" font-family="Fraunces, serif" font-size="28" fill="#B5463E" font-weight="500">82%</text>
+          </g>
+          <!-- Focus metric 2 -->
+          <g>
+            <rect x="60" y="216" width="370" height="76" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="60" y="216" width="5" height="76" fill="#C89B4E"/>
+            <text x="80" y="241" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Pre-meeting regulation</text>
+            <text x="80" y="259" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Target 5 / wk · Actual 3 / 5</text>
+            <text x="80" y="281" font-family="Fraunces, serif" font-size="11" fill="#8A6D35" font-style="italic">↗ Protocol: Pre-Meeting Regulation</text>
+            <text x="410" y="256" text-anchor="end" font-family="Fraunces, serif" font-size="28" fill="#C89B4E" font-weight="500">60%</text>
+          </g>
+          <!-- Focus metric 3 -->
+          <g>
+            <rect x="60" y="302" width="370" height="76" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="60" y="302" width="5" height="76" fill="#C89B4E"/>
+            <text x="80" y="327" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Joy / play moments</text>
+            <text x="80" y="345" font-family="Inter, sans-serif" font-size="11" fill="#8A7C5F">Target 5 / wk · Actual 2 / 5</text>
+            <text x="80" y="367" font-family="Fraunces, serif" font-size="11" fill="#8A6D35" font-style="italic">↗ Reflect: Stop outsourcing happiness</text>
+            <text x="410" y="342" text-anchor="end" font-family="Fraunces, serif" font-size="28" fill="#C89B4E" font-weight="500">40%</text>
+          </g>
+
+          <!-- PROTECT column -->
+          <text x="470" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">PROTECT LIST · YOUR GREENS</text>
+          <g>
+            <rect x="470" y="130" width="370" height="60" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="470" y="130" width="5" height="60" fill="#5C8A5F"/>
+            <text x="490" y="155" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Morning deep work block</text>
+            <text x="490" y="175" font-family="Inter, sans-serif" font-size="11" fill="#5C8A5F">7/7 days · 4 weeks running</text>
+          </g>
+          <g>
+            <rect x="470" y="200" width="370" height="60" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="470" y="200" width="5" height="60" fill="#5C8A5F"/>
+            <text x="490" y="225" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Strength sessions</text>
+            <text x="490" y="245" font-family="Inter, sans-serif" font-size="11" fill="#5C8A5F">3 / 3 this week</text>
+          </g>
+          <g>
+            <rect x="470" y="270" width="370" height="60" rx="4" fill="#FFFFFF" stroke="#D4C8B0" stroke-width="0.5"/>
+            <rect x="470" y="270" width="5" height="60" fill="#5C8A5F"/>
+            <text x="490" y="295" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-weight="500">Protein cadence</text>
+            <text x="490" y="315" font-family="Inter, sans-serif" font-size="11" fill="#5C8A5F">Target 140g · Hit 6 / 7 days</text>
+          </g>
+
+          <!-- weekly review prompt -->
+          <rect x="60" y="410" width="780" height="90" rx="4" fill="#0B1426"/>
+          <text x="80" y="440" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">ONE LEVERAGE MOVE · WEEKLY REVIEW</text>
+          <text x="80" y="470" font-family="Fraunces, serif" font-size="18" fill="#F5EFE6" font-style="italic">What single change next week would shift your sleep from red to amber?</text>
+          <rect x="680" y="452" width="140" height="32" rx="3" fill="none" stroke="#C9A465" stroke-width="1"/>
+          <text x="750" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A465" letter-spacing="1.5">REFLECT →</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- WIREFRAME 3: Foundation Reading -->
+    <div class="wireframe">
+      <div class="wireframe-caption">
+        <div class="wf-tag">Screen 03 · Foundations</div>
+        <h4>Read, or listen in Jed's voice.</h4>
+        <p>The foundational essay is not a PDF. It is a reader that knows where the client is. A 3-minute audio capsule in Jed's voice sits above the text. The closing reflection writes straight back into the Weekly Review.</p>
+        <ul>
+          <li>Audio capsule - Jed's voice, 3 min</li>
+          <li>Reading time shown honestly</li>
+          <li>"How this relates to your week" top-banner</li>
+          <li>Reflection answers flow to coach brief</li>
+        </ul>
+      </div>
+      <div class="wireframe-frame">
+        <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="540" fill="#FAF6EE"/>
+
+          <!-- top context banner -->
+          <rect x="0" y="0" width="900" height="54" fill="#0B1426"/>
+          <text x="60" y="33" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1.5">SURFACED BECAUSE</text>
+          <text x="190" y="33" font-family="Fraunces, serif" font-size="13" fill="#F5EFE6" font-style="italic">your sleep metric has stayed red for 7 days</text>
+
+          <!-- breadcrumb -->
+          <text x="60" y="85" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8302D" letter-spacing="1.5">EMBODIED ENERGY · FOUNDATION 1</text>
+
+          <!-- title -->
+          <text x="60" y="130" font-family="Fraunces, serif" font-size="36" fill="#0B1426" font-weight="400">The Longevity</text>
+          <text x="60" y="170" font-family="Fraunces, serif" font-size="36" fill="#0B1426" font-weight="400">Operating System</text>
+          <text x="60" y="200" font-family="Fraunces, serif" font-size="14" fill="#8A7C5F" font-style="italic">Why proactive health is the engine of sustainable leadership</text>
+
+          <!-- Audio player capsule -->
+          <rect x="60" y="225" width="780" height="74" rx="6" fill="#0B1426"/>
+          <circle cx="100" cy="262" r="20" fill="#C9A465"/>
+          <polygon points="94,252 94,272 112,262" fill="#0B1426"/>
+          <text x="135" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A465" letter-spacing="1.5">LISTEN · JED&#39;S VOICE</text>
+          <text x="135" y="278" font-family="Fraunces, serif" font-size="16" fill="#F5EFE6" font-weight="500">Core Message</text>
+          <text x="840" y="270" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#A8B0C2">3 min 12 sec</text>
+          <line x1="400" y1="285" x2="780" y2="285" stroke="#2A3752" stroke-width="2"/>
+          <line x1="400" y1="285" x2="480" y2="285" stroke="#C9A465" stroke-width="2"/>
+          <circle cx="480" cy="285" r="4" fill="#C9A465"/>
+
+          <!-- principle preview -->
+          <text x="60" y="345" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A7C5F" letter-spacing="1.5">PRINCIPLE 01 · OF 06</text>
+          <text x="60" y="375" font-family="Fraunces, serif" font-size="22" fill="#0B1426" font-weight="500">The three pillars are non-negotiable.</text>
+          <text x="60" y="405" font-family="Fraunces, serif" font-size="14" fill="#3A3830">Sleep regulates appetite, sharpens cognition, and consolidates</text>
+          <text x="60" y="425" font-family="Fraunces, serif" font-size="14" fill="#3A3830">innovation. Nutrition fuels the engine. Movement reverses aging…</text>
+
+          <!-- Reflection prompt at bottom -->
+          <line x1="60" y1="455" x2="840" y2="455" stroke="#D4C8B0" stroke-width="0.5"/>
+          <text x="60" y="482" font-family="JetBrains Mono, monospace" font-size="9" fill="#A8302D" letter-spacing="1.5">CLOSING REFLECTION</text>
+          <text x="60" y="506" font-family="Fraunces, serif" font-size="15" fill="#0B1426" font-style="italic">Which of the three pillars is your real bottleneck right now?</text>
+          <rect x="720" y="485" width="120" height="30" rx="3" fill="#A8302D"/>
+          <text x="780" y="505" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#F5EFE6" letter-spacing="1.5">ANSWER →</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: AI WORKFLOW ============ -->
+<section id="ai">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">04 / AI</div>
+      <h2>Where AI creates leverage - and where it <em>must not.</em></h2>
+    </div>
+    <div class="prose">
+      <p>Jed said it in the interview: <em>"the people that win in AI are the ones who see it as an augmentation layer, not a replacement."</em> This table is a discipline for honouring that. Three columns, three commitments. If a capability drifts from the human column into the automated one, the product loses what it was built to protect.</p>
+    </div>
+
+    <div class="ai-table">
+      <div class="ai-col personalised">
+        <span class="ai-tag">Personalised · by AI</span>
+        <h5>What adapts to this client.</h5>
+        <ul>
+          <li><strong>Dashboard configuration</strong> auto-seeded from the client's reds &amp; ambers at onboarding.</li>
+          <li><strong>Foundation surfacing</strong> - the right principle at the right time, triggered by dashboard state.</li>
+          <li><strong>Reflection prompts</strong> rewritten in the client's own language, tuned to Jed's voice.</li>
+          <li><strong>Audio capsules</strong> - foundational content rendered in Jed's cloned voice for asynchronous presence.</li>
+        </ul>
+      </div>
+      <div class="ai-col automated">
+        <span class="ai-tag">Automated · by AI</span>
+        <h5>What happens without asking.</h5>
+        <ul>
+          <li><strong>Pre-Session Brief</strong> generated 24 hours before each session - a one-pager Jed reads in 3 minutes.</li>
+          <li><strong>R/A/G drift detection</strong> - notices when a metric flips, alerts Jed only if the pattern matters.</li>
+          <li><strong>Re-pulse scheduling</strong> - mid-cycle diagnostic delivered at intervals without admin overhead.</li>
+          <li><strong>Weekly Review synthesis</strong> - client reflections structured into themes for Jed's eye.</li>
+        </ul>
+      </div>
+      <div class="ai-col human">
+        <span class="ai-tag">Human · irreducible</span>
+        <h5>What AI must never do.</h5>
+        <ul>
+          <li><strong>The session itself.</strong> AI does not sit in the room. Intimacy is not scaled; it is protected.</li>
+          <li><strong>Interpretation of emotional signal.</strong> The brief points; Jed diagnoses.</li>
+          <li><strong>The call on what changes.</strong> The client and Jed decide; the dashboard follows.</li>
+          <li><strong>The one-to-one relationship.</strong> AI is infrastructure, never interlocutor.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      AI should make Jed's presence feel larger, not replace it. The test for every feature: does this give Jed more time to be a coach, or does it pretend to be one?
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: CO-PILOT POV ============ -->
+<section id="copilot">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">05 / The thing you didn&#39;t ask for</div>
+      <h2>The surface nobody has designed yet: <em>the coach's side.</em></h2>
+    </div>
+
+    <div class="pov-hero">
+      <div class="pov-label">Point of View · Coach-Side Co-Pilot</div>
+      <h3>Most coaching platforms scale the client.<br/>This one should <em>scale the coach.</em></h3>
+      <p class="lede">The question every candidate will answer is: how do we give the client more? The question almost no one will answer is: how do we give Jed back the hours he spends re-reading his own notes before every session? The Pre-Session Brief is that answer. It is the product that protects the very intimacy the business sells.</p>
+
+      <div class="brief-mock">
+        <div class="mock-head">
+          <h6>Pre-Session Brief · M. Chen</h6>
+          <div class="brief-meta">Tue 21 · 14:00 session</div>
+        </div>
+
+        <div class="bl">R/A/G · Drift since last session</div>
+        <div class="rag-line">
+          <span class="rag-r">R ↑ 2</span>
+          <span class="rag-a">A → 0</span>
+          <span class="rag-g">G ↓ 2</span>
+        </div>
+        <p style="margin-top:8px; font-size:0.9rem; color:#8A7C5F; font-style:italic; font-family: 'Fraunces', serif;">Two greens slipped to red: Pre-meeting regulation, Joy moments.</p>
+
+        <div class="bl">Signal of the fortnight</div>
+        <p class="signal">M is regulated in morning deep work. She loses state by 2pm. Afternoon meetings are where her reds live. The protocol she's drifting from is Pre-Meeting Regulation - not sleep.</p>
+
+        <div class="bl">Weekly Review themes</div>
+        <p>Three reviews mention "back-to-back Tuesday". Her own language is <em>"I fracture on Tuesdays"</em>. She has not yet connected Tuesday to regulation.</p>
+
+        <div class="bl">Suggested entry point</div>
+        <p class="signal">Open with her own words. Don't start with sleep.</p>
+      </div>
+    </div>
+
+    <div class="transparency" style="margin-top:48px">
+      <strong>Why this matters strategically</strong>
+      Jed's stated mission in the briefing was <em>"protect Jed's time to scale impact."</em> The Coach-Side Co-Pilot is the product that literally does that. It is also the moat: Jed's competitors can copy the client-facing experience. They cannot copy the 200 hours of his own coaching notes that tune the synthesis model. Every session Jed runs makes the brief sharper. The IP compounds.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: 300-WORD SUMMARY ============ -->
+<section id="summary">
+  <div class="wrap-narrow">
+    <div class="section-head" style="grid-template-columns: 120px 1fr">
+      <div class="section-num">06 / Summary</div>
+      <h2>Approach, <em>trade-offs,</em> next steps.</h2>
+    </div>
+
+    <div class="summary">
+      <div class="sum-meta">Written Summary · 277 words</div>
+      <h3>One system. Two surfaces. R/A/G as the signal.</h3>
+      <span class="rule" style="margin-top:18px;"></span>
+
+      <div class="sum-body">
+        <p><strong>Approach.</strong> I read the three tiers as one loop, not three deliverables. The Diagnostic is a snapshot, the Dashboard is a pulse, the Foundations are context - and R/A/G is already the shared scoring language across all three. My submission designs the connective tissue: the Diagnostic auto-seeds the Dashboard; Dashboard state surfaces Foundation content; Weekly Review reflections flow to a coach-side brief. One scoring language, three time-scales, two surfaces.</p>
+
+        <p><strong>Key choice.</strong> I treated the coach as a user. Most candidates will design client-facing beautifully and stop. The Pre-Session Brief is the feature that directly delivers Jed's stated goal of protecting his time to scale intimacy. It is also the strongest moat - his coaching notes tune the synthesis no competitor can replicate.</p>
+
+        <p><strong>Trade-offs.</strong> I chose <em>depth in one pillar</em> over breadth across the nine. The same architecture generalises, but showing it work once - concretely, with real content - is more persuasive than a schema that works for everything and ships for nothing. I also resisted designing the gamification some peers suggested: the ICP is C-suite, not consumers. Recognition is the mechanic, not streaks.</p>
+
+        <p><strong>What I'd do next with a real budget.</strong> One week: validate the loop with two of Jed's existing clients using the current static artefacts, scripted as if the product existed. Two weeks: a working clickable prototype of the Diagnostic → Dashboard seam. Four weeks: voice-capsule pipeline and the first Pre-Session Brief generated on real session data. Twelve weeks: all four async offers shipped to V1, documented so Ron can operate every system.</p>
+
+        <p><strong>Process.</strong> I used Claude to pressure-test structure and wording; every decision is mine. AI was a thinking partner, not a ghostwriter.</p>
+      </div>
+    </div>
+
+    <div class="transparency">
+      <strong>A note on AI in my process</strong>
+      The brief asked for transparency on AI usage. I used Claude throughout - to stress-test the architecture against the actual content in the three tiers, to challenge my initial framing (the first version made the Dashboard the hero; the loop is the hero), and to help compress the written summary. The design decisions, the diagrams, the positioning of the Coach-Side Co-Pilot, and the trade-offs are mine. AI fluency, for me, is knowing what to keep human.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap-narrow">
+    <div class="sig">Siddiq · Submitted for the Digital Product / AI Lead role</div>
+    <div class="meta">Dr J Shamel Limited · April 2026 · One link, one system, one point of view.</div>
+  </div>
+</footer>
+
+</body>
+</html>
